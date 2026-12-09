@@ -1,0 +1,68 @@
+# Turns an "Add a publication" issue into a pull request: `build.py --add` looks the DOI up on OpenAlex, attaches it
+# to the listed paper it is a version of or adds a new paper, and validates the list. The outcome is commented on
+# the issue. Editing the issue (e.g. to fix the DOI) runs it again and updates the same pull request.
+# The pull request is opened with GITHUB_TOKEN, so the Publish check does not run on it: the list is validated here.
+name: Add a publication
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: add-publication-${{ github.event.issue.number }}
+
+jobs:
+  add:
+    if: contains(github.event.issue.labels.*.name, 'add-publication') && github.event.issue.state == 'open'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+      ISSUE_BODY: ${{ github.event.issue.body }}  # untrusted: only ever read from the environment
+      BRANCH: add-publication/issue-${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: Add the DOI to the list
+        id: add
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: |
+          doi=$(python3 -c "import os, re; m = re.search(r'10\.\d{4,9}/[^\s<>\"]+', os.environ['ISSUE_BODY'] or ''); print(m.group(0).rstrip('.,;)') if m else '')")
+          if [ -z "$doi" ]; then
+            echo "No DOI found in the issue: edit it to give one, e.g. \`10.1038/s41586-025-09235-0\`." > result.md
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          elif uv run build.py --add "$doi" > out.txt 2> result.md; then
+            tail -n +2 out.txt > result.md
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          fi
+          cat result.md
+      - name: Open or update the pull request
+        if: steps.add.outputs.ok == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898208+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git commit -am "Add publication (#$ISSUE)"
+          git push --force origin "$BRANCH"
+          { cat result.md; echo; echo "Closes #$ISSUE"; } > body.md
+          pr=$(gh pr list --head "$BRANCH" --json url --jq '.[0].url')
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --body-file body.md
+          else
+            pr=$(gh pr create --head "$BRANCH" --title "Add publication (#$ISSUE)" --body-file body.md)
+          fi
+          { cat result.md; echo; echo "Pull request for review: $pr"; } > comment.md
+          gh issue comment "$ISSUE" --body-file comment.md
+      - name: Report the problem on the issue
+        if: steps.add.outputs.ok != 'true'
+        run: |
+          { echo "Could not add this publication:"; echo; cat result.md; } > comment.md
+          gh issue comment "$ISSUE" --body-file comment.md
