@@ -44,25 +44,22 @@ building a RAG on IBL papers.
 One entry per **paper**, its versions grouped:
 
 ```yaml
-- id: W4403947805          # paper id: OpenAlex id of its first version when registered, never changes
-  title: Reproducibility of in vivo electrophysiological measurements in mice
-  rag: true                # this paper is in the RAG
+- id: W4390154677          # paper id: OpenAlex id of its first version when registered, never changes
+  title: Infinite hidden Markov models can dissect the complexities of learning
   versions:
-    - W7111881089          # 2025-05-12 article, eLife        (comments written by the Action)
-    - W4403947805          # 2024-10-31 preprint, bioRxiv
+    - W7117548528          # 2025-12-30 article, Nature Neuroscience  (comments written by build.py)
+    - W4390154677          # 2023-12-23 preprint, bioRxiv
 ```
 
 - The paper `id` is a stable key for Postgres and the website: it does not change when
   a published version is added, nor when its version disappears in an OpenAlex merge,
   so it need not be one of the current `versions`.
-- `rag` is set per paper, never per version. Which version is OCR'd follows a rule
-  (below), so it cannot go stale.
 - Version comments (date, type, venue) and sorting are written by
   `uv run build.py --annotate`, never by hand.
 - `build.py` validates the list against OpenAlex on every PR, and on each merge to `main`
   publishes `publications.json`, `publications.csv` and a searchable page (`site/index.html`)
   to GitHub Pages (no bot commits on `main`); a weekly run refreshes the metadata.
-- `publications.json` carries, per paper, the title, `rag`, `main` (published version
+- `publications.json` carries, per paper, the title, `main` (published version
   if any, else latest preprint) and per version the OpenAlex id, DOI, type, date, venue
   and authors. Its schema is a contract with the website.
 - Venue: the journal or conference of a published version, else the repository
@@ -70,7 +67,7 @@ One entry per **paper**, its versions grouped:
 
 ## Adding a publication (admins)
 
-- A GitHub issue form "Add a publication": DOI (or OpenAlex id), "include in the RAG".
+- A GitHub issue form "Add a publication": DOI (or OpenAlex id).
 - An Action resolves it on OpenAlex, attaches it to an existing paper when it is a
   version of one (title match), comments the match on the issue (title, date, type,
   venue, paper it was attached to) and opens a PR changing the yaml.
@@ -80,14 +77,14 @@ One entry per **paper**, its versions grouped:
 ## Versions and the RAG rule
 
 - Every version is tracked for citations; citations are summed per paper.
-- The RAG holds **one version per `rag` paper**: the published version if the list has
-  one, else the latest preprint.
-- `ocr-papers` gets `papers rag status`, comparing that rule with the markdown files
-  present: versions to OCR (with missing PDFs) and superseded versions to remove; and
-  `papers rag sync`, which applies it, then reindexes.
-- Preprint → published playbook: (1) admin adds the published DOI through the issue
-  form, the Action attaches it to the paper; (2) merge; (3) developer runs
-  `papers rag status`, drops the PDF in `data/raw_pdfs/`, runs `papers rag sync`. The
+- The RAG selection lives in the private `ocr-papers` repo (`data/rag.yaml`, by paper
+  id), not in this public list: the RAG is driven from there.
+- `ocr-papers` OCRs one version per selected paper: its `main` version (published if
+  any, else the latest preprint), unless pinned to another. `ocr_papers.py status`
+  compares that with the OCR'd files (versions to OCR, superseded versions to remove,
+  ids merged by OpenAlex to rename) and `sync` applies it; playbooks in its README.
+- Preprint → published: the published version is added here and joins the paper; in
+  `ocr-papers`, `status` then lists the article to OCR and the preprint to remove. The
   preprint stays in the list and keeps being tracked.
 - The daily collector searches OpenAlex for a published version of every preprint-only
   paper and lists likely matches under "action needed" in the Slack report.
@@ -104,7 +101,7 @@ Runs in the existing daily cron, reads `publications.json`, writes to Postgres:
 
 | Table | Key | Content |
 |---|---|---|
-| `pub_paper` | `paper_id` | the list mirrored each run: title, `rag` |
+| `pub_paper` | `paper_id` | the list mirrored each run: title |
 | `pub_work` | `openalex_id` | one row per version: `paper_id`, DOI, type, date, venue |
 | `pub_work_snapshot` | `(date, openalex_id)` | OpenAlex's `cited_by_count`, `fwci` |
 | `pub_citing_work` | `openalex_id` | DOI, title, type, publication date, venue, `is_ibl` |
@@ -156,8 +153,8 @@ Runs in the existing daily cron, reads `publications.json`, writes to Postgres:
 3. Grafana Impact dashboard on Postgres; retire `update-grafana.yml`.
 4. Slack report.
 5. Issue form and resolving Action.
-6. `ocr-papers`: read the list from `publications.json`, `papers rag status/sync`,
-   playbooks on the dev site.
+6. `ocr-papers`: read the list from `publications.json`, `ocr_papers.py status/sync`
+   (ocr-papers #3); playbooks on the dev site.
 
 ## Open
 
