@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBL publications</title>
+<style>
+  :root { --ink: #1c2430; --muted: #5f6b7a; --line: #e3e7ec; --accent: #1f5fa8; --bg: #fff; --chip: #eef2f7; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e6e9ee; --muted: #9aa5b3; --line: #2c3440; --accent: #7fb2ee; --bg: #14181e; --chip: #232a34; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
+  main { max-width: 1200px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  .lede { color: var(--muted); margin: 0 0 24px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 12px; }
+  input[type=search] { flex: 1 1 320px; padding: 8px 12px; font: inherit; color: var(--ink); background: var(--bg);
+    border: 1px solid var(--line); border-radius: 6px; }
+  select { padding: 8px; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; }
+  .count { color: var(--muted); font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; }
+  th { text-align: left; font-size: 13px; color: var(--muted); font-weight: 600; padding: 8px 10px;
+    border-bottom: 2px solid var(--line); cursor: pointer; user-select: none; white-space: nowrap; }
+  th[aria-sort=ascending]::after { content: " ▲"; }
+  th[aria-sort=descending]::after { content: " ▼"; }
+  td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.date { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .title { font-weight: 600; }
+  .versions { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 12px; padding: 1px 8px; border-radius: 10px; background: var(--chip); color: var(--muted); }
+  summary { cursor: pointer; color: var(--ink); }
+  summary::marker { color: var(--muted); }
+  details p { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+  footer { margin-top: 32px; font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>IBL publications</h1>
+  <p class="lede">Scientific publications of the <a href="https://www.internationalbrainlab.com">International Brain Laboratory</a>.
+    Each row is a paper; its versions (preprint, published article) are listed under its title.</p>
+  <div class="controls">
+    <input type="search" id="q" placeholder="Search title, author or journal" aria-label="Search">
+    <select id="kind" aria-label="Filter by status">
+      <option value="all">All papers</option>
+      <option value="published">Published</option>
+      <option value="preprint">Preprint only</option>
+    </select>
+    <span class="count" id="count"></span>
+  </div>
+  <table>
+    <thead><tr>
+      <th data-key="date" aria-sort="descending">Date</th>
+      <th data-key="title">Title</th>
+      <th data-key="author">Authors</th>
+      <th data-key="venue">Journal</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <footer>
+    Data: <a href="publications.json">publications.json</a> · <a href="publications.csv">publications.csv</a> ·
+    source list <a href="https://github.com/int-brain-lab/ibl-publications/blob/main/publications.yaml">publications.yaml</a>.
+    Metadata from <a href="https://openalex.org">OpenAlex</a>.
+    Missing a paper? <a href="https://github.com/int-brain-lab/ibl-publications/issues/new/choose">Suggest it</a>.
+  </footer>
+</main>
+<script>
+// Rows are built with DOM calls and textContent only: titles and names come from OpenAlex, never parsed as HTML.
+const el = (tag, props = {}, ...children) => {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+};
+const sort = { key: 'date', dir: -1 };
+let papers = [];
+const fold = s => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+
+function authorsCell(authors) {
+  if (authors.length <= 3) return authors.join(', ');
+  return el('details', {}, el('summary', { textContent: `${authors.slice(0, 3).join(', ')} et al. (${authors.length})` }),
+    el('p', { textContent: authors.join(', ') }));
+}
+
+function row(p) {
+  const main = p.versions.find(v => v.openalex_id === p.main);
+  const chips = p.versions.map(v => el('a', { className: 'chip', href: v.url, textContent: `${v.type} ${v.date.slice(0, 4)}` }));
+  return el('tr', {},
+    el('td', { className: 'date', textContent: p.date }),
+    el('td', {}, el('a', { className: 'title', href: main.url, textContent: p.title }), el('div', { className: 'versions' }, ...chips)),
+    el('td', {}, authorsCell(main.authors)),
+    el('td', { textContent: main.venue }));
+}
+
+function render() {
+  const words = fold(document.getElementById('q').value).split(/\s+/).filter(Boolean);
+  const kind = document.getElementById('kind').value;
+  const shown = papers
+    .filter(p => kind === 'all' || (kind === 'published') === p.published)
+    .filter(p => words.every(w => p.haystack.includes(w)))
+    .sort((a, b) => sort.dir * a[sort.key].localeCompare(b[sort.key]));
+  document.getElementById('rows').replaceChildren(...shown.map(row));
+  document.getElementById('count').textContent = `${shown.length} of ${papers.length} papers`;
+}
+
+document.querySelectorAll('th').forEach(th => th.addEventListener('click', () => {
+  sort.dir = sort.key === th.dataset.key ? -sort.dir : (th.dataset.key === 'date' ? -1 : 1);
+  sort.key = th.dataset.key;
+  document.querySelectorAll('th').forEach(h => h.removeAttribute('aria-sort'));
+  th.setAttribute('aria-sort', sort.dir > 0 ? 'ascending' : 'descending');
+  render();
+}));
+document.getElementById('q').addEventListener('input', render);
+document.getElementById('kind').addEventListener('change', render);
+
+fetch('publications.json').then(r => r.json()).then(data => {
+  papers = data.map(p => {
+    const main = p.versions.find(v => v.openalex_id === p.main);
+    return { ...p, author: main.authors[0] || '', venue: main.venue,
+      published: p.versions.some(v => v.type !== 'preprint'),
+      haystack: fold([p.title, main.venue, ...p.versions.flatMap(v => [v.venue, ...v.authors])].join(' ')) };
+  });
+  render();
+});
+</script>
+</body>
+</html>
