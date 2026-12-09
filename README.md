@@ -31,12 +31,13 @@ dois = [v['doi'] for p in papers for v in p['versions'] if v['type'] != 'preprin
 
 ## Suggesting a publication
 
-Open an issue with the [**Add a publication**](../../issues/new/choose) form and give its DOI. The form looks the work up on OpenAlex, attaches it to the paper it is a version of, and proposes the change for review by the IBL team.
+Open an issue with the [**Add a publication**](../../issues/new?template=add-publication.yml) form and give its DOI. A bot looks the work up on OpenAlex, attaches it to the listed paper it is a version of (same title) or adds it as a new paper, and opens a pull request for review by the IBL team. It answers on the issue, also when the DOI is unknown, already listed, or not a publication; editing the issue runs it again.
 
 ## Building locally
 
 ```bash
 uv run build.py               # validate the list against OpenAlex, write site/publications.json and .csv
 uv run build.py --annotate    # also rewrite publications.yaml in canonical form
+uv run build.py --add <DOI>   # add a work, as a version of a listed paper when the title matches
 python -m http.server -d site # preview the page at http://localhost:8000
 ```

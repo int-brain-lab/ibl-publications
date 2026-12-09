@@ -1,0 +1,23 @@
+name: Add a publication
+description: Suggest an IBL publication (article, preprint, review or conference paper) for the list
+title: "Add a publication"
+labels: [add-publication]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Give the DOI of the publication. A bot looks it up on OpenAlex, attaches it to the listed paper it is a version of
+        (e.g. the published article of a listed preprint) or adds it as a new paper, and opens a pull request for review.
+        Datasets and software are not listed here.
+  - type: input
+    id: doi
+    attributes:
+      label: DOI
+      placeholder: 10.1038/s41586-025-09235-0
+    validations:
+      required: true
+  - type: textarea
+    id: note
+    attributes:
+      label: Note
+      description: Optional, e.g. which listed paper it is a version of.
