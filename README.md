@@ -12,6 +12,8 @@ It is the single reference behind the "our publications" page of the IBL website
 
 ## Using the list
 
+Browse it at **[int-brain-lab.github.io/ibl-publications](https://int-brain-lab.github.io/ibl-publications/)**: search by title, author or journal, sort by date.
+
 | File | Content |
 |---|---|
 | [`publications.yaml`](publications.yaml) | the source list, edited through pull requests |
@@ -30,3 +32,11 @@ dois = [v['doi'] for p in papers for v in p['versions'] if v['type'] != 'preprin
 ## Suggesting a publication
 
 Open an issue with the [**Add a publication**](../../issues/new/choose) form and give its DOI. The form looks the work up on OpenAlex, attaches it to the paper it is a version of, and proposes the change for review by the IBL team.
+
+## Building locally
+
+```bash
+uv run build.py               # validate the list against OpenAlex, write site/publications.json and .csv
+uv run build.py --annotate    # also rewrite publications.yaml in canonical form
+python -m http.server -d site # preview the page at http://localhost:8000
+```

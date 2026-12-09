@@ -44,7 +44,7 @@ building a RAG on IBL papers.
 One entry per **paper**, its versions grouped:
 
 ```yaml
-- id: W4403947805          # paper id: OpenAlex id of the first version registered, never changes
+- id: W4403947805          # paper id: OpenAlex id of its first version when registered, never changes
   title: Reproducibility of in vivo electrophysiological measurements in mice
   rag: true                # this paper is in the RAG
   versions:
@@ -53,15 +53,20 @@ One entry per **paper**, its versions grouped:
 ```
 
 - The paper `id` is a stable key for Postgres and the website: it does not change when
-  a published version is added to a preprint-only paper.
+  a published version is added, nor when its version disappears in an OpenAlex merge,
+  so it need not be one of the current `versions`.
 - `rag` is set per paper, never per version. Which version is OCR'd follows a rule
   (below), so it cannot go stale.
-- Version comments (date, type, venue) and sorting are written by the Action, never by
-  hand.
-- `publications.json` is generated on each merge to `main` and published to GitHub
-  Pages (no bot commits on `main`). It carries, per paper, the title, `rag`, and per
-  version the OpenAlex id, DOI, type, date, venue and authors. Its schema is a contract
-  with the website and is validated by the Action.
+- Version comments (date, type, venue) and sorting are written by
+  `uv run build.py --annotate`, never by hand.
+- `build.py` validates the list against OpenAlex on every PR, and on each merge to `main`
+  publishes `publications.json`, `publications.csv` and a searchable page (`site/index.html`)
+  to GitHub Pages (no bot commits on `main`); a weekly run refreshes the metadata.
+- `publications.json` carries, per paper, the title, `rag`, `main` (published version
+  if any, else latest preprint) and per version the OpenAlex id, DOI, type, date, venue
+  and authors. Its schema is a contract with the website.
+- Venue: the journal or conference of a published version, else the repository
+  (bioRxiv, arXiv); indexes such as PubMed are never a venue.
 
 ## Adding a publication (admins)
 
@@ -86,9 +91,12 @@ One entry per **paper**, its versions grouped:
   preprint stays in the list and keeps being tracked.
 - The daily collector searches OpenAlex for a published version of every preprint-only
   paper and lists likely matches under "action needed" in the Slack report.
-- OpenAlex merges duplicate works: a tracked id can be redirected to another. The
-  collector follows the redirect and reports it under "action needed", so the list is
-  corrected by PR rather than silently diverging.
+- OpenAlex merges duplicate works, and also merges preprints into their published
+  article: on 2026-12-09, 7 listed ids had been merged since 2026-10-28 (5 preprints
+  into their article, 2 duplicate preprints). A merged paper then has a single version
+  on OpenAlex, its citations combined. `build.py` fails on a merged id and names its
+  target, so the list is corrected by PR rather than silently diverging; the collector
+  reports merges under "action needed".
 
 ## Citation collector (`ibl-impact`, source `openalex`)
 
