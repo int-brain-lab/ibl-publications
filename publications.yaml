@@ -1,0 +1,301 @@
+# Canonical list of IBL scientific publications: one entry per paper, its versions grouped (newest first).
+# id: OpenAlex id of the paper's first version, never changes. rag: the paper is OCR'd for the RAG
+# (published version if any, else the latest preprint). Version comments are generated: date, type, venue.
+
+- id: W2778177998
+  title: 'An International Laboratory for Systems and Computational Neuroscience'
+  versions:
+    - W2778177998  # 2017-12-01 article, Neuron
+
+- id: W3102402665
+  title: 'Inferring learning rules from animal decision-making.'
+  versions:
+    - W3102402665  # 2020-01-01 article, PubMed
+
+- id: W2998735174
+  title: 'Standardized and reproducible measurement of decision-making in mice'
+  versions:
+    - W3162611316  # 2021-05-19 article, eLife
+    - W2998735174  # 2020-01-17 preprint, bioRxiv (Cold Spring Harbor Laboratory)
+
+- id: W3010189245
+  title: 'Citric Acid Water as an Alternative to Water Restriction for High-Yield Mouse Behavior'
+  versions:
+    - W3120985574  # 2021-01-01 article, eNeuro
+    - W3010189245  # 2020-03-02 preprint, bioRxiv (Cold Spring Harbor Laboratory)
+
+- id: W3099746263
+  title: 'Reverse-engineering Recurrent Neural Network solutions to a hierarchical inference task for mice'
+  versions:
+    - W3099746263  # 2020-06-11 preprint, bioRxiv (Cold Spring Harbor Laboratory)
+
+- id: W3101836990
+  title: 'Deep Graph Pose: a semi-supervised deep graphical model for improved animal pose tracking'
+  versions:
+    - W3101836990  # 2020-08-22 preprint, bioRxiv (Cold Spring Harbor Laboratory)
+
+- id: W3107424790
+  title: 'Knowledge across networks: how to build a global neuroscience collaboration'
+  versions:
+    - W3107424790  # 2020-11-20 review, Current Opinion in Neurobiology
+
+- id: W3119974640
+  title: 'Extracting the dynamics of behavior in sensory decision-making experiments'
+  versions:
+    - W3119974640  # 2021-01-08 article, Neuron
+
+- id: W3161088993
+  title: 'Decentralized Motion Inference and Registration of Neuropixel Data'
+  versions:
+    - W3161088993  # 2021-05-13 conference-paper, IEEE International Conference on Acoustics Speech and Signal Processing
+
+- id: W3187421298
+  title: 'High-Performance Interactive Scientific Visualization With Datoviz via the Vulkan Low-Level GPU API'
+  versions:
+    - W3187421298  # 2021-07-01 article, Computing in Science & Engineering
+
+- id: W3199175199
+  title: 'Partitioning variability in animal behavioral videos using semi-supervised variational autoencoders'
+  versions:
+    - W3199175199  # 2021-09-22 article, PLoS Computational Biology
+
+- id: W3210323664
+  title: 'Accurate Localization of Linear Probe Electrode Arrays across Multiple Brains'
+  rag: true
+  versions:
+    - W3210323664  # 2021-10-25 article, eNeuro
+
+- id: W3214129901
+  title: 'Three-dimensional spike localization and improved motion correction for Neuropixels recordings'
+  versions:
+    - W3214129901  # 2021-11-08 preprint, bioRxiv (Cold Spring Harbor Laboratory)
+
+- id: W6902215811
+  title: 'Spike sorting pipeline for the International Brain Laboratory'
+  versions:
+    - W6902215811  # 2022-01-01 article, Figshare
+
+- id: W4221108904
+  title: 'Mice alternate between discrete strategies during perceptual decision-making'
+  rag: true
+  versions:
+    - W4221108904  # 2022-02-01 article, Nature Neuroscience
+
+- id: W4293797783
+  title: 'Affordable optical clearing and immunolabelling in mouse brain slices'
+  versions:
+    - W4387215971  # 2023-09-30 article, BMC Research Notes
+    - W4293797783  # 2022-08-30 preprint, Research Square
+
+- id: W7133212799
+  title: 'Bypassing spike sorting: Density-based decoding using spike localization from dense multielectrode probes'
+  versions:
+    - W4386946208  # 2023-09-22 preprint, bioRxiv (Cold Spring Harbor Laboratory)
+    - W7133212799  # 2023-01-01 conference-paper, neural information processing systems
+
+- id: W4322767166
+  title: 'A modular architecture for organizing, processing and sharing neurophysiology data'
+  versions:
+    - W4322767166  # 2023-03-01 article, Nature Methods
+
+- id: W4367857023
+  title: 'Learnable latent embeddings for joint behavioural and neural analysis'
+  versions:
+    - W4367857023  # 2023-05-03 article, Nature
+
+- id: W4377967561
+  title: 'Compression strategies for large-scale electrophysiology data'
+  versions:
+    - W4386317689  # 2023-08-31 article, Journal of Neural Engineering
+    - W4377967561  # 2023-05-24 preprint, bioRxiv (Cold Spring Harbor Laboratory)
+
+- id: W4384408254
+  title: 'Pinpoint: trajectory planning for multi-probe electrophysiology and injections in an interactive web-based 3D environment'
+  versions:
+    - W4384408254  # 2023-07-15 preprint, bioRxiv (Cold Spring Harbor Laboratory)
+
+- id: W4385837797
+  title: 'DARTsort: A modular drift tracking spike sorter for high-density multi-electrode probes'
+  versions:
+    - W4385837797  # 2023-08-14 preprint, bioRxiv (Cold Spring Harbor Laboratory)
+
+- id: W4387664540
+  title: 'Pinpoint: trajectory planning for multi-probe electrophysiology and injections in an interactive web-based 3D environment'
+  versions:
+    - W4387664540  # 2023-10-16 preprint
+
+- id: W4387664585
+  title: 'Pinpoint: trajectory planning for multi-probe electrophysiology and injections in an interactive web-based 3D environment'
+  versions:
+    - W4387664585  # 2023-10-16 preprint
+
+- id: W4390154677
+  title: 'Dissecting the Complexities of Learning With Infinite Hidden Markov Models'
+  versions:
+    - W4390154677  # 2023-12-23 preprint, bioRxiv (Cold Spring Harbor Laboratory)
+
+- id: W4401413184
+  title: 'Towards a "Universal Translator" for Neural Dynamics at Single-Cell, Single-Spike Resolution'
+  rag: true
+  versions:
+    - W6967167055  # 2024-07-19 preprint, arXiv (Cornell University)
+    - W4401413184  # 2024-01-01 conference-paper, neural information processing systems
+
+- id: W4404892800
+  title: 'Internal States Emerge Early During Learning of a Perceptual Decision-Making Task'
+  versions:
+    - W4404892800  # 2024-01-01 preprint, bioRxiv (Cold Spring Harbor Laboratory)
+
+- id: W4399478227
+  title: 'Interactive data exploration websites for large-scale electrophysiology'
+  versions:
+    - W4399478227  # 2024-06-10 preprint, bioRxiv (Cold Spring Harbor Laboratory)
+
+- id: W4400007726
+  title: 'Lightning Pose: improved animal pose estimation via semi-supervised learning, Bayesian ensembling and cloud-native open-source tools'
+  versions:
+    - W4400007726  # 2024-06-25 article, Nature Methods
+
+- id: W4403476938
+  title: 'Pre-existing visual responses in a projection-defined dopamine population explain individual learning trajectories'
+  versions:
+    - W4403476938  # 2024-10-15 article, Current Biology
+
+- id: W4403947805
+  title: 'Reproducibility of in vivo electrophysiological measurements in mice'
+  rag: true
+  versions:
+    - W7111881089  # 2025-05-12 article, eLife
+    - W4403947805  # 2024-10-31 preprint, eLife
+
+- id: W4404121427
+  title: 'In vivo cell-type and brain region classification via multimodal contrastive learning'
+  rag: true
+  versions:
+    - W4404121427  # 2024-11-05 preprint, bioRxiv (Cold Spring Harbor Laboratory)
+
+- id: W4401413035
+  title: 'A study of animal action segmentation algorithms across supervised, unsupervised, and semi-supervised learning paradigms'
+  versions:
+    - W4401413035  # 2024-12-20 article, Neurons Behavior Data analysis and Theory
+
+- id: W4409155833
+  title: 'UnitRefine: A Community Toolbox for Automated Spike Sorting Curation'
+  versions:
+    - W4409155833  # 2025-04-04 preprint, bioRxiv (Cold Spring Harbor Laboratory)
+
+- id: W6967609832
+  title: 'Neural Encoding and Decoding at Scale'
+  versions:
+    - W6967609832  # 2025-04-11 preprint, PubMed
+
+- id: W4410974143
+  title: 'A common computational and neural anomaly across mouse models of autism'
+  versions:
+    - W4414258279  # 2025-09-13 preprint, bioRxiv (Cold Spring Harbor Laboratory)
+    - W4410974143  # 2025-06-03 article, Nature Neuroscience
+
+- id: W4412830705
+  title: 'Broadcast, structured, and sequence-dominated: brain-wide computation at cellular resolution in mice'
+  rag: true
+  versions:
+    - W4412830705  # 2025-08-01 preprint, bioRxiv (Cold Spring Harbor Laboratory)
+
+- id: W4412832092
+  title: 'Serotonin drives choice-independent reconfiguration of distributed neural activity'
+  versions:
+    - W4412832092  # 2025-08-01 preprint, bioRxiv (Cold Spring Harbor Laboratory)
+
+- id: W4413127750
+  title: 'Low dimensional latent structure underlying the choices of mice'
+  versions:
+    - W4413127750  # 2025-08-12 preprint, bioRxiv (Cold Spring Harbor Laboratory)
+
+- id: W4413875322
+  title: 'Brain-wide organization of intrinsic timescales at single-neuron resolution'
+  versions:
+    - W4413875322  # 2025-08-31 preprint, bioRxiv (Cold Spring Harbor Laboratory)
+
+- id: W4413946593
+  title: 'A brain-wide map of neural activity during complex behaviour'
+  rag: true
+  versions:
+    - W4413946593  # 2025-09-03 article, Nature
+
+- id: W4413946611
+  title: 'Brain-wide representations of prior information in mouse decision-making'
+  rag: true
+  versions:
+    - W4413946611  # 2025-09-03 article, Nature
+
+- id: W4415971400
+  title: 'VTA dopamine neuron activity produces spatially organized stimulus and action value representations through conditioned reinforcement'
+  versions:
+    - W4415971400  # 2025-11-06 preprint, bioRxiv (Cold Spring Harbor Laboratory)
+
+- id: W4416702174
+  title: 'Exploiting correlations across trials and behavioral sessions to improve neural decoding'
+  versions:
+    - W4416702174  # 2025-11-26 article, Neuron
+
+- id: W4416772437
+  title: 'Identifying the factors governing internal state switches during nonstationary sensory decision-making'
+  rag: true
+  versions:
+    - W4416772437  # 2025-11-27 article, Nature Communications
+
+- id: W7115586427
+  title: 'How learned expectations shape brain-wide responses'
+  versions:
+    - W7115586427  # 2025-12-16 preprint, bioRxiv (Cold Spring Harbor Laboratory)
+
+- id: W7117548528
+  title: 'Infinite hidden Markov models can dissect the complexities of learning'
+  versions:
+    - W7117548528  # 2025-12-30 article, Nature Neuroscience
+
+- id: W7133568198
+  title: '20 lessons in team science: Learning from the experience of the International Brain Laboratory'
+  versions:
+    - W7133568198  # 2026-03-01 article, Neuron
+
+- id: W7135018293
+  title: 'A flexible quality metric for electrophysiological recordings across brain regions and species'
+  versions:
+    - W7135018293  # 2026-03-09 preprint, bioRxiv (Cold Spring Harbor Laboratory)
+
+- id: W7155447260
+  title: 'Lightning Pose 3D: an uncertainty-aware framework for data-efficient multi-view animal pose estimation'
+  versions:
+    - W7155447260  # 2026-04-23 preprint, bioRxiv (Cold Spring Harbor Laboratory)
+
+- id: W7166668010
+  title: 'Age-related changes in behavioural and neural variability in a decision-making task'
+  versions:
+    - W7166668010  # 2026-06-30 article, Nature Communications
+
+- id: W7168403227
+  title: 'Rarely categorical, highly separable representations along the cortical hierarchy'
+  rag: true
+  versions:
+    - W7168403227  # 2026-07-15 article, Nature
+
+- id: W7169757950
+  title: 'Serotonin induces DOWN states across the anesthetized mouse forebrain'
+  versions:
+    - W7169757950  # 2026-07-20 preprint, bioRxiv (Cold Spring Harbor Laboratory)
+
+- id: W7170062634
+  title: 'Open source laser-scanning photostimulation for neuroscience with Zapit'
+  versions:
+    - W7170062634  # 2026-07-22 preprint, eLife
+
+- id: W7170082137
+  title: 'Zapit: Open Source Laser-Scanning Photostimulation For Neuroscience'
+  versions:
+    - W7170082137  # 2026-07-22 preprint, eLife
+
+- id: W7213988565
+  title: 'BrainWideBench: Benchmarking large-scale pretraining and across-animal transfer in multi-region neural recordings.'
+  versions:
+    - W7213988565  # 2026-09-18 preprint, PubMed
