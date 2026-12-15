@@ -78,12 +78,6 @@
   versions:
     - W4221108904  # 2022-02-01 article, Nature Neuroscience
 
-- id: W7133212799
-  title: 'Bypassing spike sorting: Density-based decoding using spike localization from dense multielectrode probes'
-  versions:
-    - W4386946208  # 2023-09-22 preprint, bioRxiv
-    - W7133212799  # 2023-01-01 conference-paper, neural information processing systems
-
 - id: W4322767166
   title: 'A modular architecture for organizing, processing and sharing neurophysiology data'
   versions:
@@ -97,7 +91,6 @@
 - id: W4384408254
   title: 'Pinpoint: trajectory planning for multi-probe electrophysiology and injections in an interactive web-based 3D environment'
   versions:
-    - W4387664540  # 2023-10-16 preprint
     - W4384408254  # 2023-07-15 preprint, bioRxiv
 
 - id: W4385837797
@@ -110,16 +103,15 @@
   versions:
     - W4386317689  # 2023-09-18 article, Journal of Neural Engineering
 
+- id: W7133212799
+  title: 'Bypassing spike sorting: Density-based decoding using spike localization from dense multielectrode probes'
+  versions:
+    - W7133212799  # 2023-09-22 conference-paper, neural information processing systems
+
 - id: W4293797783
   title: 'Affordable optical clearing and immunolabelling in mouse brain slices'
   versions:
     - W4387215971  # 2023-09-30 article, BMC Research Notes
-
-- id: W4390154677
-  title: 'Infinite hidden Markov models can dissect the complexities of learning'
-  versions:
-    - W7117548528  # 2025-12-30 article, Nature Neuroscience
-    - W4390154677  # 2023-12-23 preprint, bioRxiv
 
 - id: W4399478227
   title: 'Interactive data exploration websites for large-scale electrophysiology'
@@ -135,7 +127,7 @@
   title: 'Towards a "Universal Translator" for Neural Dynamics at Single-Cell, Single-Spike Resolution'
   versions:
     - W4401413184  # 2024-07-23 conference-paper, neural information processing systems
-    - W6967167055  # 2024-07-19 preprint, arXiv
+    - W6979041018  # 2024-07-19 article, arXiv
 
 - id: W4403476938
   title: 'Pre-existing visual responses in a projection-defined dopamine population explain individual learning trajectories'
@@ -227,6 +219,11 @@
   title: 'How learned expectations shape brain-wide responses'
   versions:
     - W7115586427  # 2025-12-16 preprint, bioRxiv
+
+- id: W4390154677
+  title: 'Infinite hidden Markov models can dissect the complexities of learning'
+  versions:
+    - W7117548528  # 2025-12-30 article, Nature Neuroscience
 
 - id: W7133568198
   title: '20 lessons in team science: Learning from the experience of the International Brain Laboratory'

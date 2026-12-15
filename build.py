@@ -288,6 +288,13 @@ def main() -> None:
     entries, errors = load(LIST_PATH)
     if not errors:
         works, errors = fetch([v for p in entries for v in p['versions']])
+    if errors and args.add:
+        # The list itself is invalid: say so, as the add-publication issue shows this to whoever gave the DOI.
+        errors.insert(
+            0,
+            'The publications list needs fixing by a maintainer before anything can be added '
+            '(this is not a problem with the DOI given). Once it is fixed, edit this issue to try again.\n',
+        )
     added = ''
     if not errors and args.add:
         try:
