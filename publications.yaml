@@ -264,3 +264,8 @@
   title: 'Open source laser-scanning photostimulation for neuroscience with Zapit'
   versions:
     - W4391740597  # 2026-10-26 article, eLife
+
+- id: W7252434916
+  title: 'Mighty Mouse: a pose foundation model for head-fixed mice that adapts without forgetting'
+  versions:
+    - W7252434916  # 2026-12-15 preprint, bioRxiv
