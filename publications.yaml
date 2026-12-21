@@ -147,7 +147,7 @@
 - id: W4401413035
   title: 'A study of animal action segmentation algorithms across supervised, unsupervised, and semi-supervised learning paradigms'
   versions:
-    - W4401413035  # 2024-12-21 article, Neurons Behavior Data analysis and Theory
+    - W4401413035  # 2024-12-21 article, Neurons, Behavior, Data analysis, and Theory
 
 - id: W4409155833
   title: 'UnitRefine: A Community Toolbox for Automated Spike Sorting Curation'
@@ -269,3 +269,8 @@
   title: 'Mighty Mouse: a pose foundation model for head-fixed mice that adapts without forgetting'
   versions:
     - W7252434916  # 2026-12-15 preprint, bioRxiv
+
+- id: W7253047096
+  title: 'An electrophysiological atlas of the mouse brain'
+  versions:
+    - W7253047096  # 2026-12-15 preprint, bioRxiv
